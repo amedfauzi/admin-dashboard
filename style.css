@@ -1,0 +1,17 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+aside {
+    width: 15vw;
+    display: grid;
+    background-color: #1992d4;
+    color: #fff;
+    grid-template-rows: ;
+}
+
+.sidebar-icons {
+    fill: #fff;
+    width: 20px;
+}
