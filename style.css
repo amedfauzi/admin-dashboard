@@ -78,3 +78,38 @@
     height: 28px;
     transform: translateX(4px);
 }
+
+.header {
+    border: 1px solid red;
+    grid-area: header;
+    display: grid;
+    grid-template-areas: 
+    "searchbar searchbar personal"
+    "greet greet toolbar";
+}
+
+.header-searchbar {
+    border: 1px solid green;
+    grid-area: searchbar;
+}
+
+.button-input {
+    width: 20px;
+    background: none;
+}
+
+.header-searchbar > input {
+
+}
+
+.header-greet {
+    grid-area: greet;
+}
+
+.header-personal {
+    grid-area: personal;
+}
+
+.header-toolbar {
+    grid-area: toolbar;
+}
