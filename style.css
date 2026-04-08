@@ -38,7 +38,9 @@
     gap: var(--sidebar-gap);
     text-decoration: none;
     color: inherit;
-    font-size: 1.2rem;
+    font-size: 1.2rem; 
+    border-radius: 8px;
+    transition: background 0.2s;
 }
 
 .sidebar-title {
@@ -64,7 +66,7 @@
     transition: background 0.2s;
 }
 
-.sidebar-link:hover {
+.sidebar-link:hover, .sidebar-brand:hover {
     background-color: rgba(0, 0, 0, 0.2);
 }
 
