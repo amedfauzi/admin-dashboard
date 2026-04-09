@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+body {
+    font-size: 16px;
+}
+
 :root {
     --sidebar-gap: 12px;
     --sidebar-padding: 20px;
@@ -38,13 +42,12 @@
     gap: var(--sidebar-gap);
     text-decoration: none;
     color: inherit;
-    font-size: 1.2rem; 
     border-radius: 8px;
     transition: background 0.2s;
 }
 
 .sidebar-title {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     font-weight: bold;
 }
 
@@ -52,7 +55,7 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 5px;
 }
 
 .sidebar-link {
@@ -64,6 +67,7 @@
     color: #fff;
     text-decoration: none;
     transition: background 0.2s;
+    font-size: 1.25rem;
 }
 
 .sidebar-link:hover, .sidebar-brand:hover {
