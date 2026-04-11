@@ -19,6 +19,7 @@ body {
         "sidebar header header"
         "sidebar main right"
         "sidebar main right";
+    grid-template-rows: 150px auto auto;
     grid-template-columns: 260px 1fr 300px;
     min-height: 100vh;
 }
@@ -55,7 +56,6 @@ body {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 5px;
 }
 
 .sidebar-link {
@@ -70,7 +70,8 @@ body {
     font-size: 1.25rem;
 }
 
-.sidebar-link:hover, .sidebar-brand:hover {
+.sidebar-link:hover,
+.sidebar-brand:hover {
     background-color: rgba(0, 0, 0, 0.2);
 }
 
@@ -86,36 +87,86 @@ body {
 }
 
 .header {
-    border: 1px solid red;
     grid-area: header;
     display: grid;
-    grid-template-areas: 
-    "searchbar searchbar personal"
-    "greet greet toolbar";
+    grid-template-areas:
+        "searchbar personal"
+        "greet toolbar";
+    grid-template-rows: 0.5fr 0.5fr;
+    grid-template-columns: 0.7fr 0.3fr;
+    box-shadow: 0px 2px 7px 0px rgba(0,0,0,0.2);
 }
 
 .header-searchbar {
-    border: 1px solid green;
     grid-area: searchbar;
+    display: flex;
+    align-items: center;
+    margin-left: 80px;
+    gap: 15px;
 }
 
-.button-input {
-    width: 20px;
-    background: none;
-}
-
-.header-searchbar > input {
-
+.header-searchbar>input {
+    background: linear-gradient(180deg, #e6ecf2, #e2e8f0);
+    border: none;
+    padding: 10px;
+    height: 23px;
+    width: 85%;
+    border-radius: 15px;
 }
 
 .header-greet {
     grid-area: greet;
+    display: flex;
+    align-items: center;
+    margin-left: 80px;
+    gap: 20px;
 }
 
 .header-personal {
     grid-area: personal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10%;
 }
 
 .header-toolbar {
     grid-area: toolbar;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar-bg {
+    height: 58px;
+    max-width: 64px;
+    background: #facc15;
+    padding: 3px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.avatar-pic {
+    max-width: 85%;
+    object-fit: cover;
+}
+
+.avatar-bg-small {
+    height: 36px;
+    width: 48px;
+}
+
+.header-button {
+    width: 20px;
+    background: none;
+    border: none;
+}
+
+.header-toolbar-button {
+    text-decoration: none;
+    background-color: #1992d4;
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 20px;
 }
