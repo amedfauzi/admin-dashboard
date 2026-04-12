@@ -16,11 +16,11 @@ body {
 .container {
     display: grid;
     grid-template-areas:
-        "sidebar header header"
-        "sidebar main right"
-        "sidebar main right";
+        "sidebar header"
+        "sidebar main"
+        "sidebar main";
     grid-template-rows: 150px auto auto;
-    grid-template-columns: 260px 1fr 300px;
+    grid-template-columns: 260px 1fr;
     min-height: 100vh;
 }
 
@@ -94,7 +94,7 @@ body {
         "greet toolbar";
     grid-template-rows: 0.5fr 0.5fr;
     grid-template-columns: 0.7fr 0.3fr;
-    box-shadow: 0px 2px 7px 0px rgba(0,0,0,0.2);
+    box-shadow: 0px 2px 7px 0px rgba(0, 0, 0, 0.1);
 }
 
 .header-searchbar {
@@ -169,4 +169,75 @@ body {
     color: #fff;
     padding: 5px 15px;
     border-radius: 20px;
+}
+
+.main {
+    grid-area: main;
+    display: grid;
+    grid-template-areas:
+        "project right"
+        "project right";
+    background-color: #e2e8f0;
+    grid-template-columns: 2fr 1fr;
+    box-shadow: inset 0px 8px 16px -9px rgba(0, 0, 0, 0.3);
+}
+
+.project-cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 10px solid rgb(240, 180, 42);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.announcements .card {
+    padding: 16px;
+    border-radius: 10px;
+    border-left: none;
+}
+
+.announcement-item {
+    padding: 10px 0;
+}
+
+.announcement-item:not(:last-child) {
+  border-bottom: 1px solid #ccc;
+}
+
+.trend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.trend-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.trend-item:not(:last-child) {
+  margin-bottom: 10px;
 }
