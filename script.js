@@ -22,7 +22,7 @@ function createIconButton(iconId) {
 
   use.setAttribute("href", `#${iconId}`);
   svg.setAttribute("viewBox", "0 0 24 24");
-  
+
   svg.appendChild(use);
   button.appendChild(svg);
 
@@ -86,5 +86,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     cardElement.append(cardTitleElement, cardDescElement, cardActionsElement);
     cardsContainer.appendChild(cardElement);
-  })
+  });
+
+  document.querySelectorAll(".lorem").forEach(el => {
+    el.textContent = getRandomWords(words, 10);
+  });
 });

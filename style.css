@@ -6,6 +6,13 @@
 
 body {
     font-size: 16px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    color: #333;
+}
+
+h2 {
+    font-weight: 700;
 }
 
 :root {
@@ -22,6 +29,7 @@ body {
     grid-template-rows: 150px auto auto;
     grid-template-columns: 260px 1fr;
     min-height: 100vh;
+
 }
 
 .sidebar {
@@ -92,25 +100,30 @@ body {
     grid-template-areas:
         "searchbar personal"
         "greet toolbar";
-    grid-template-rows: 0.5fr 0.5fr;
-    grid-template-columns: 0.7fr 0.3fr;
-    box-shadow: 0px 2px 7px 0px rgba(0, 0, 0, 0.1);
+    grid-template-rows: auto auto;
+    grid-template-columns: 2fr 1fr;
+    padding: 16px 24px;
+    gap: 12px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
 .header-searchbar {
     grid-area: searchbar;
+    grid-column: 1 / 2;
+    grid-row: 1;
     display: flex;
     align-items: center;
     margin-left: 80px;
-    gap: 15px;
+    gap: 10px;
 }
 
 .header-searchbar>input {
     background: linear-gradient(180deg, #e6ecf2, #e2e8f0);
     border: none;
-    padding: 10px;
     height: 23px;
-    width: 85%;
+    width: 100%;
+    max-width: 500px;
+    padding: 8px 12px;
     border-radius: 15px;
 }
 
@@ -119,7 +132,18 @@ body {
     display: flex;
     align-items: center;
     margin-left: 80px;
-    gap: 20px;
+    gap: 16px;
+    grid-column: 1 / 2;
+    grid-row: 2;
+}
+
+.user-greet {
+    font-weight: 500;
+}
+
+.user-name {
+    font-size: 1.5rem;
+    font-weight: 800;
 }
 
 .header-personal {
@@ -127,33 +151,44 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10%;
+    grid-column: 2 / 3;
+    grid-row: 1;
+    justify-self: end;
+    gap: 12px;
 }
 
 .header-toolbar {
     grid-area: toolbar;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
+    grid-column: 2 / 3;
+    grid-row: 2;
+    justify-self: end;
 }
 
 .avatar-bg {
-    height: 58px;
-    max-width: 64px;
-    background: #facc15;
-    padding: 3px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
+    padding: 9px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #facc15;
+    box-shadow: 0 0 0 2px white;
 }
 
 .avatar-pic {
-    max-width: 85%;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .avatar-bg-small {
-    height: 36px;
+    height: 48px;
     width: 48px;
 }
 
@@ -164,27 +199,36 @@ body {
 }
 
 .header-toolbar-button {
-    text-decoration: none;
     background-color: #1992d4;
     color: #fff;
-    padding: 5px 15px;
+    padding: 6px 14px;
     border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.9rem;
 }
 
 .main {
     grid-area: main;
     display: grid;
+    padding: 24px;
     grid-template-areas:
         "project right"
         "project right";
     background-color: #e2e8f0;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 3fr 1fr;
     box-shadow: inset 0px 8px 16px -9px rgba(0, 0, 0, 0.3);
+    gap: 24px;
+}
+
+.main section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .project-cards-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 20px;
 }
 
@@ -199,6 +243,11 @@ body {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
+.card>p {
+    font-weight: 300;
+    padding-bottom: 50px;
+}
+
 .card-actions {
     display: flex;
     justify-content: flex-end;
@@ -208,7 +257,7 @@ body {
 .right {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 24px;
 }
 
 .announcements .card {
@@ -222,22 +271,36 @@ body {
 }
 
 .announcement-item:not(:last-child) {
-  border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+
+.trending .card {
+    padding: 16px;
+    border-left: none;
 }
 
 .trend-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
 }
 
 .trend-item img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+    width: 36px;
+    height: 32px;
 }
 
 .trend-item:not(:last-child) {
-  margin-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.trend-text p {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.trend-text span {
+    font-size: 0.8rem;
+    color: #666;
 }
